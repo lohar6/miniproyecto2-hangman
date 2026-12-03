@@ -1,8 +1,9 @@
 # Estado de la entrega
 
 **Proyecto:** Miniproyecto 2 · Hangman
-**Autor:** Lohar Stiwar Rivas Asprilla
+**Autor:** Lohar Stiwar Rivas Asprilla · Código 2536938
 **Repositorio:** <https://github.com/lohar6/miniproyecto2-hangman>
+**Video:** <https://youtu.be/Q_aZA2dHk_s>
 **Informe:** `docs/informe.pdf` (24 páginas)
 
 ---
@@ -17,66 +18,50 @@
 | Matriz de pruebas | `docs/matriz-pruebas.md` | Listo |
 | Registro de corrección 1 | `docs/correcciones/registro-01-bom-palabras.md` | Listo |
 | Registro de corrección 2 | `docs/correcciones/registro-02-mensaje-historial.md` | Listo |
-| Informe PDF | `docs/informe.pdf` | Listo, falta el enlace del video |
+| Informe PDF | `docs/informe.pdf` | Listo |
 | Guion del video | `docs/guion-video.md` | Listo |
 | Evidencias | `docs/evidencias/` (17 capturas + muestra de historial) | Listo |
-| Repositorio | GitHub | Listo para publicar |
-| Video | YouTube (no listado) | **Pendiente de grabar** |
+| Video | YouTube (no listado) | Listo |
+| Repositorio | GitHub | Falta el `push` |
 
 ---
 
-## 2. Único pendiente: el video
+## 2. Publicar en GitHub
 
-1. Avisar antes de grabar para dejar `palabras.txt` con la palabra `palabra`.
-2. Grabar siguiendo `docs/guion-video.md` (6 a 7 minutos).
-3. Subirlo a YouTube como **no listado**.
-4. Enviar el enlace para reemplazar el texto «Pendiente de publicar en YouTube»
-   del informe, el README y este documento.
-5. Regenerar el PDF:
+El repositorio local ya tiene la rama `main`, el remoto configurado y los
+commits hechos. Solo falta subirlo:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File docs\generar-informe.ps1
-```
-
----
-
-## 3. Publicar en GitHub
-
-Ejecutar desde la carpeta del proyecto, una línea a la vez:
-
-```powershell
-git add .
-git status
-git commit -m "Miniproyecto 2 Hangman: version final"
-git branch -M main
-git remote add origin https://github.com/lohar6/miniproyecto2-hangman.git
 git push -u origin main
 ```
 
-`git status` debe mostrar solo archivos con `A` y ningún `??`. Nunca deben
-aparecer `target/`, `.idea/` ni `historial.txt`.
+Si pide autenticación, iniciar sesión con el navegador o usar un token de GitHub.
+No escribir la contraseña de la cuenta.
 
-Si el remoto ya existe, usar:
+Commits actuales:
 
-```powershell
-git remote set-url origin https://github.com/lohar6/miniproyecto2-hangman.git
-```
+| Commit | Contenido |
+|---|---|
+| `285fe94` | Versión final del proyecto (commit de la versión del video) |
+| `f76e9b7` | Enlaces al commit en el informe y los registros |
+| siguiente | Enlace del video en el informe y el README |
 
 ---
 
-## 4. Verificación final
+## 3. Verificación final
 
-- [ ] El PDF abre y tiene 24 páginas.
-- [ ] No queda ningún texto «Pendiente».
-- [ ] Los enlaces del repositorio y del video abren.
-- [ ] `palabras.txt` tiene las 20 palabras y no tiene BOM.
-- [ ] `historial.txt` no se sube (está en `.gitignore`).
-- [ ] `target/` no se sube (está en `.gitignore`).
+- [x] El PDF abre y tiene 24 páginas.
+- [x] No queda ningún texto «Pendiente» en el PDF.
+- [x] El enlace del video está en el PDF y en el README.
+- [x] `palabras.txt` tiene las 20 palabras y no tiene BOM.
+- [x] `historial.txt` no se sube (está en `.gitignore`).
+- [x] `target/` no se sube (está en `.gitignore`).
 - [ ] El repositorio es público y muestra el README y el PDF.
+- [ ] Los enlaces del PDF abren sin iniciar sesión.
 
 ---
 
-## 5. Notas técnicas
+## 4. Notas técnicas
 
 - **Ejecutar:** `ejecutar.bat` o `mvnw.cmd javafx:run`.
 - **Probar:** `probar.bat` o `mvnw.cmd test` (39 pruebas, 0 fallos).

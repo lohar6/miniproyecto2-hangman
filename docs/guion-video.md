@@ -3,6 +3,7 @@
 **Autor:** Lohar Stiwar Rivas Asprilla · Código 2536938
 **Curso:** Programación Orientada a Eventos · Universidad del Valle
 **Docente:** Paola J. Rodríguez Carrillo
+**Video publicado:** <https://youtu.be/Q_aZA2dHk_s>
 **Duración objetivo:** 7:00 a 7:30
 **Formato:** 1920 × 1080, 30 fps, audio claro, **cámara encendida** (lo exige el enunciado).
 **Preparación:** `palabras.txt` con una sola línea: `palabra`. Sin `historial.txt`.

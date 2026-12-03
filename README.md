@@ -186,7 +186,7 @@ Luis,palabra,Derrota,6
 > [`docs/COMPLETAR-ANTES-DE-ENTREGAR.md`](docs/COMPLETAR-ANTES-DE-ENTREGAR.md).
 
 - **Repositorio:** `https://github.com/lohar6/miniproyecto2-hangman`
-- **Video:** pendiente de publicar en YouTube
+- **Video:** `https://youtu.be/Q_aZA2dHk_s`
 
 ---
 
