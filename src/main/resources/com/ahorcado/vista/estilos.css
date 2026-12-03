@@ -1,0 +1,287 @@
+/* =========================================================
+   Miniproyecto 2 · Hangman
+   ========================================================= */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.label {
+    -fx-text-fill: #334155;
+}
+
+.raiz {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b 60%, #0f172a);
+}
+
+.encabezado {
+    -fx-padding: 22 30 6 30;
+}
+
+.titulo {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+}
+
+.contenido {
+    -fx-padding: 12 30 18 30;
+}
+
+.tarjeta {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 18;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 26, 0.12, 0, 10);
+}
+
+.titulo-tarjeta {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.etiqueta {
+    -fx-font-size: 14px;
+    -fx-text-fill: #475569;
+}
+
+.etiqueta-pequena {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+}
+
+.valor {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+.valor-intentos {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f766e;
+}
+
+.intentos-bajos {
+    -fx-text-fill: #dc2626;
+}
+
+.text-field {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.text-field:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f59e0b;
+    -fx-border-width: 2;
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.65;
+}
+
+.boton-primario {
+    -fx-background-color: #f59e0b;
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #fbbf24;
+}
+
+.boton-primario:pressed {
+    -fx-background-color: #d97706;
+}
+
+.boton-secundario {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #1e293b;
+}
+
+.vida {
+    -fx-text-fill: #e11d48;
+    -fx-font-size: 20px;
+}
+
+.vida-perdida {
+    -fx-text-fill: #cbd5e1;
+}
+
+.casillas {
+    -fx-padding: 8 0 2 0;
+}
+
+.casilla {
+    -fx-min-width: 44;
+    -fx-min-height: 50;
+    -fx-alignment: center;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #94a3b8;
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+}
+
+.casilla-revelada {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #10b981;
+    -fx-text-fill: #047857;
+}
+
+.casillas-placeholder {
+    -fx-text-fill: #94a3b8;
+    -fx-font-style: italic;
+    -fx-padding: 18 0;
+}
+
+.palabra-secreta {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b45309;
+    -fx-background-color: #fffbeb;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+
+.letras {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+}
+
+.mensaje {
+    -fx-font-size: 13px;
+    -fx-padding: 10 12;
+    -fx-background-radius: 9;
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+}
+
+.mensaje-info {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+}
+
+.mensaje-exito {
+    -fx-background-color: #ecfdf5;
+    -fx-text-fill: #047857;
+}
+
+.mensaje-error {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #b91c1c;
+}
+
+.ayuda {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}
+
+.pie {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-padding: 0 30 16 30;
+}
+
+/* ------------------------- Tabla ------------------------- */
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fbfdff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #fef3c7;
+}
+
+.table-cell {
+    -fx-padding: 6 8;
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+    -fx-alignment: center-left;
+}
+
+.fila-victoria .table-cell {
+    -fx-text-fill: #047857;
+    -fx-font-weight: bold;
+}
+
+.fila-derrota .table-cell {
+    -fx-text-fill: #b91c1c;
+    -fx-font-weight: bold;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-style: italic;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 8;
+}

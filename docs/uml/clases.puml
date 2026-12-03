@@ -1,0 +1,190 @@
+@startuml clases
+!pragma layout smetana
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #334155
+  HeaderBackgroundColor #E2E8F0
+}
+skinparam note {
+  BackgroundColor #FEF9C3
+  BorderColor #CA8A04
+}
+
+title Diagrama de clases · Miniproyecto 2 Hangman
+
+package "com.ahorcado.app" {
+  class AhorcadoApp {
+    +start(Stage) : void
+    +main(String[]) : void
+  }
+}
+
+package "com.ahorcado.vista" {
+  interface VistaJuego {
+    +mostrarEstado(EstadoJuego) : void
+    +mostrarMensaje(String, TipoMensaje) : void
+    +mostrarHistorial(List<RegistroHistorial>, String, boolean) : void
+    +enfocarTeclado() : void
+  }
+
+  class VistaJuegoController {
+    -JuegoController controlador
+    -List<Label> vidas
+    +initialize() : void
+    -procesarTecla(KeyEvent) : void
+    -iniciarPartida() : void
+    -verHistorial() : void
+    -dibujarCasillas(List<String>) : void
+    -dibujarAhorcado(int) : void
+  }
+
+  class EstadoJuego <<record>> {
+    +nombreJugador : String
+    +casillas : List<String>
+    +letrasProbadas : Set<Character>
+    +errores : int
+    +intentosRestantes : int
+    +estado : EstadoPartida
+    +partidaActiva : boolean
+    +palabraSecreta : String
+    +{static} inicial() : EstadoJuego
+    +revelarPalabra() : boolean
+  }
+
+  enum TipoMensaje {
+    INFO
+    EXITO
+    ERROR
+  }
+}
+
+package "com.ahorcado.controlador" {
+  class JuegoController {
+    -RepositorioPalabras repositorioPalabras
+    -RepositorioHistorial repositorioHistorial
+    -VistaJuego vista
+    -Partida partida
+    -String nombreJugador
+    -boolean registroGuardado
+    +iniciarPartida(String) : boolean
+    +manejarLetra(char) : TipoResultado
+    +verHistorial() : void
+    +hayPartidaActiva() : boolean
+    -guardarResultadoUnaVez() : String
+  }
+}
+
+package "com.ahorcado.modelo" {
+  class Partida {
+    +{static} MAX_ERRORES : int = 6
+    -String palabraSecreta
+    -Set<Character> letrasProbadas
+    -int errores
+    -EstadoPartida estado
+    +probarLetra(char) : TipoResultado
+    +getCasillas() : List<String>
+    +getIntentosRestantes() : int
+    +estaActiva() : boolean
+  }
+
+  class RegistroHistorial <<record>> {
+    +nombre : String
+    +palabra : String
+    +resultado : String
+    +errores : int
+    +aLinea() : String
+    +{static} desdeLinea(String) : RegistroHistorial
+  }
+
+  enum EstadoPartida {
+    EN_CURSO
+    VICTORIA
+    DERROTA
+    +getEtiqueta() : String
+    +estaFinalizada() : boolean
+  }
+
+  enum TipoResultado {
+    ACIERTO
+    FALLO
+    YA_PROBADA
+    INVALIDA
+    PARTIDA_FINALIZADA
+  }
+}
+
+package "com.ahorcado.persistencia" {
+  interface RepositorioPalabras {
+    +cargar() : List<String>
+  }
+
+  interface RepositorioHistorial {
+    +agregar(RegistroHistorial) : void
+    +leer() : List<RegistroHistorial>
+    +existe() : boolean
+  }
+
+  class PalabrasArchivo {
+    -Path ruta
+    +cargar() : List<String>
+    -{static} quitarBom(String) : String
+  }
+
+  class HistorialArchivo {
+    -Path ruta
+    +agregar(RegistroHistorial) : void
+    +leer() : List<RegistroHistorial>
+    +existe() : boolean
+  }
+
+  class ArchivoPalabrasException
+  class ArchivoHistorialException
+}
+
+AhorcadoApp ..> VistaJuegoController : carga FXML
+VistaJuegoController ..|> VistaJuego
+VistaJuegoController --> JuegoController : crea y delega
+VistaJuegoController ..> PalabrasArchivo
+VistaJuegoController ..> HistorialArchivo
+VistaJuegoController ..> EstadoJuego : dibuja
+VistaJuegoController ..> RegistroHistorial : muestra
+
+JuegoController --> RepositorioPalabras
+JuegoController --> RepositorioHistorial
+JuegoController --> VistaJuego
+JuegoController --> Partida : contiene
+JuegoController ..> RegistroHistorial : crea
+JuegoController ..> EstadoJuego : construye
+JuegoController ..> TipoMensaje
+
+Partida --> EstadoPartida
+Partida ..> TipoResultado
+RegistroHistorial ..> EstadoPartida : etiqueta
+
+PalabrasArchivo ..|> RepositorioPalabras
+HistorialArchivo ..|> RepositorioHistorial
+PalabrasArchivo ..> ArchivoPalabrasException
+HistorialArchivo ..> ArchivoHistorialException
+
+note right of JuegoController
+  No depende de JavaFX:
+  se prueba con dobles de
+  VistaJuego y de los repositorios.
+end note
+
+note bottom of Partida
+  Única clase que aplica las
+  reglas: 6 errores, letras
+  repetidas o inválidas no
+  descuentan intento.
+end note
+
+@enduml

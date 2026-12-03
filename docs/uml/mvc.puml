@@ -1,0 +1,89 @@
+@startuml mvc
+!pragma layout smetana
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #334155
+  HeaderBackgroundColor #E2E8F0
+}
+
+title MVC · aplicación, vista y controlador
+
+package "com.ahorcado.app" {
+  class AhorcadoApp {
+    +start(Stage) : void
+    +main(String[]) : void
+  }
+}
+
+package "com.ahorcado.controlador" {
+  class JuegoController {
+    -RepositorioPalabras repositorioPalabras
+    -RepositorioHistorial repositorioHistorial
+    -VistaJuego vista
+    -Partida partida
+    -String nombreJugador
+    -boolean registroGuardado
+    +iniciarPartida(String) : boolean
+    +manejarLetra(char) : TipoResultado
+    +verHistorial() : void
+    +hayPartidaActiva() : boolean
+  }
+}
+
+package "com.ahorcado.vista" {
+  interface VistaJuego {
+    +mostrarEstado(EstadoJuego) : void
+    +mostrarMensaje(String, TipoMensaje) : void
+    +mostrarHistorial(List<RegistroHistorial>, String, boolean) : void
+    +enfocarTeclado() : void
+  }
+
+  class VistaJuegoController {
+    -JuegoController controlador
+    -List<Label> vidas
+    +initialize() : void
+    -procesarTecla(KeyEvent) : void
+    -dibujarCasillas(List<String>) : void
+    -dibujarAhorcado(int) : void
+  }
+
+  class EstadoJuego <<record>> {
+    +nombreJugador : String
+    +casillas : List<String>
+    +letrasProbadas : Set<Character>
+    +errores : int
+    +intentosRestantes : int
+    +estado : EstadoPartida
+    +partidaActiva : boolean
+    +palabraSecreta : String
+  }
+
+  enum TipoMensaje {
+    INFO
+    EXITO
+    ERROR
+  }
+}
+
+AhorcadoApp ..> VistaJuegoController : carga FXML
+VistaJuegoController ..|> VistaJuego
+VistaJuegoController --> JuegoController : crea y delega
+JuegoController --> VistaJuego
+JuegoController ..> EstadoJuego : construye
+JuegoController ..> TipoMensaje
+
+note right of JuegoController
+  No importa JavaFX: se prueba
+  con dobles de VistaJuego y de
+  los repositorios.
+end note
+
+@enduml

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ahorcado.vista.VistaJuegoController"
+            fx:id="raiz"
+            styleClass="raiz">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="3">
+            <Label text="HANGMAN" styleClass="titulo"/>
+            <Label text="Miniproyecto 2 · Adivina la palabra antes de cometer 6 errores"
+                   styleClass="subtitulo"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox styleClass="contenido" spacing="22">
+            <VBox styleClass="tarjeta" spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Partida" styleClass="titulo-tarjeta"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Jugador:" styleClass="etiqueta"/>
+                    <TextField fx:id="campoNombre"
+                               promptText="Escribe tu nombre (sin comas)"
+                               onAction="#iniciarPartida"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnNuevaPartida"
+                            text="Nueva partida"
+                            onAction="#iniciarPartida"
+                            styleClass="boton-primario"/>
+                </HBox>
+
+                <HBox spacing="22" alignment="TOP_LEFT">
+                    <VBox spacing="2">
+                        <Label text="JUGADOR ACTUAL" styleClass="etiqueta-pequena"/>
+                        <Label fx:id="lblJugador" text="—" styleClass="valor"/>
+                    </VBox>
+                    <VBox spacing="2">
+                        <Label text="INTENTOS RESTANTES" styleClass="etiqueta-pequena"/>
+                        <Label fx:id="lblIntentos" text="6 / 6" styleClass="valor-intentos"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="VIDAS" styleClass="etiqueta-pequena"/>
+                        <HBox fx:id="cajaVidas" spacing="3" alignment="CENTER_LEFT"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Canvas fx:id="lienzoAhorcado" width="160" height="120"/>
+                </HBox>
+
+                <FlowPane fx:id="panelCasillas"
+                          hgap="8" vgap="8"
+                          prefWrapLength="560"
+                          alignment="CENTER_LEFT"
+                          styleClass="casillas"/>
+
+                <Label fx:id="lblPalabraSecreta"
+                       styleClass="palabra-secreta"
+                       visible="false"
+                       managed="false"
+                       wrapText="true"/>
+
+                <Label fx:id="lblLetrasProbadas"
+                       text="Letras probadas: —"
+                       styleClass="letras"
+                       wrapText="true"/>
+
+                <Label fx:id="lblMensaje"
+                       text="Escribe tu nombre y pulsa Nueva partida."
+                       styleClass="mensaje"
+                       wrapText="true"
+                       prefWidth="540"
+                       maxWidth="540"
+                       minHeight="56"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label text="Teclea directamente una letra: no necesitas escribirla en un campo ni presionar Enter."
+                       styleClass="ayuda"
+                       wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="tarjeta" spacing="10" prefWidth="350" minWidth="330">
+                <Label text="Historial" styleClass="titulo-tarjeta"/>
+                <Label text="Partidas guardadas en historial.txt"
+                       styleClass="etiqueta-pequena"
+                       wrapText="true"/>
+
+                <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS" prefHeight="420">
+                    <columns>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="85"/>
+                        <TableColumn fx:id="colPalabra" text="Palabra" prefWidth="100"/>
+                        <TableColumn fx:id="colResultado" text="Resultado" prefWidth="85"/>
+                        <TableColumn fx:id="colErrores" text="Errores" prefWidth="60"/>
+                    </columns>
+                </TableView>
+
+                <Button fx:id="btnHistorial"
+                        text="Ver historial"
+                        onAction="#verHistorial"
+                        maxWidth="Infinity"
+                        styleClass="boton-secundario"/>
+
+                <Label fx:id="lblEstadoHistorial"
+                       text="Pulsa Ver historial para consultar las partidas."
+                       styleClass="mensaje"
+                       wrapText="true"
+                       prefWidth="310"
+                       maxWidth="310"
+                       minHeight="56"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <Label text="Las letras se procesan directamente con el teclado. Nueva partida reinicia las casillas, las letras probadas y los intentos."
+               styleClass="pie"
+               wrapText="true"/>
+    </bottom>
+</BorderPane>

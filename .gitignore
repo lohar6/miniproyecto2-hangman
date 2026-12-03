@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+.vscode/
+historial.txt
+*.log
+docs/informe-final.html

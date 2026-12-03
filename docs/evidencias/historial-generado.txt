@@ -1,0 +1,2 @@
+Sara,palabra,Victoria,1
+Luis,palabra,Derrota,6

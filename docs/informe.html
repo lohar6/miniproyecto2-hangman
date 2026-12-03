@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Informe · Miniproyecto 2 Hangman</title>
+<style>
+  :root {
+    --tinta: #0f172a;
+    --texto: #1e293b;
+    --suave: #475569;
+    --linea: #cbd5e1;
+    --fondo: #f8fafc;
+    --acento: #0e7490;
+    --acento-2: #155e75;
+    --exito: #15803d;
+    --error: #b91c1c;
+  }
+
+  * { box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm 15mm;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10.4pt;
+    line-height: 1.55;
+    color: var(--texto);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--tinta);
+    line-height: 1.2;
+    margin: 0 0 0.45em 0;
+    page-break-after: avoid;
+  }
+
+  h1 { font-size: 30pt; letter-spacing: -0.5pt; }
+  h2 { font-size: 19pt; border-bottom: 2px solid var(--acento); padding-bottom: 5px; }
+  h3 { font-size: 13.5pt; margin-top: 1.15em; color: var(--acento-2); }
+  h4 { font-size: 11pt; margin-top: 1em; }
+
+  p { margin: 0 0 0.65em 0; text-align: justify; }
+
+  ul, ol { margin: 0.2em 0 0.8em 1.2em; padding: 0; }
+  li { margin-bottom: 0.22em; }
+
+  a { color: var(--acento); text-decoration: none; border-bottom: 1px dotted var(--acento); }
+
+  code, pre {
+    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-size: 9pt;
+  }
+
+  code {
+    background: #eef2f7;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+    line-height: 1.4;
+  }
+
+  pre code { background: none; padding: 0; color: inherit; }
+
+  pre.arbol {
+    font-size: 7.6pt;
+    line-height: 1.28;
+    padding: 8px 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.4em 0 1em 0;
+    font-size: 9.2pt;
+    page-break-inside: auto;
+  }
+
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+
+  th, td {
+    border: 1px solid var(--linea);
+    padding: 5px 6px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    background: #e2e8f0;
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  tbody tr:nth-child(even) { background: #f8fafc; }
+
+  .section { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 255mm;
+  }
+
+  .cover-band {
+    background: linear-gradient(135deg, #0f172a 0%, #155e75 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 22mm 18mm 18mm 18mm;
+  }
+
+  .cover-band .eyebrow {
+    color: #a5f3fc;
+    font-size: 9.5pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10mm;
+  }
+
+  .cover-band h1 { color: #ffffff; font-size: 44pt; margin-bottom: 3mm; }
+  .cover-band .subtitle { color: #e0f2fe; font-size: 14pt; margin: 0; text-align: left; }
+  .cover-band .line { width: 32mm; height: 3px; background: #67e8f9; margin: 7mm 0; }
+
+  .cover-meta {
+    margin-top: 14mm;
+    display: grid;
+    grid-template-columns: 42mm 1fr;
+    gap: 5mm 6mm;
+    font-size: 10.5pt;
+  }
+
+  .cover-meta dt { color: var(--suave); font-weight: 600; }
+  .cover-meta dd { margin: 0; color: var(--tinta); }
+
+  .dato {
+    background: #fef9c3;
+    border-bottom: 1px dotted #a16207;
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+
+  .cover-foot {
+    margin-top: 14mm;
+    border-top: 1px solid var(--linea);
+    padding-top: 5mm;
+    color: var(--suave);
+    font-size: 9pt;
+  }
+
+  .toc { page-break-after: always; }
+
+  .toc h2 { border-bottom-color: var(--linea); }
+
+  .toc ol {
+    list-style: none;
+    margin: 8mm 0 0 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  .toc li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0 0 4.5mm 0;
+    color: var(--texto);
+  }
+
+  .toc .num {
+    color: var(--acento);
+    font-weight: 700;
+    width: 10mm;
+    flex: 0 0 10mm;
+  }
+
+  .toc .dots {
+    flex: 1;
+    border-bottom: 1px dotted #94a3b8;
+    transform: translateY(-2px);
+  }
+
+  .toc .sub { margin-left: 12mm; font-size: 9.5pt; color: var(--suave); }
+
+  .lead {
+    font-size: 11.5pt;
+    color: var(--suave);
+    border-left: 3px solid var(--acento);
+    padding-left: 10px;
+    margin: 0 0 6mm 0;
+    text-align: left;
+  }
+
+  .callout {
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-left: 4px solid var(--acento);
+    padding: 8px 11px;
+    border-radius: 4px;
+    margin: 0.6em 0 1em 0;
+    page-break-inside: avoid;
+  }
+
+  .callout strong { color: var(--acento-2); }
+
+  .warn {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+  }
+
+  figure {
+    margin: 0.6em 0 1.1em 0;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+
+  figure img {
+    max-width: 100%;
+    border: 1px solid var(--linea);
+    border-radius: 5px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  }
+
+  figcaption {
+    font-size: 8.8pt;
+    color: var(--suave);
+    margin-top: 4px;
+    text-align: center;
+  }
+
+  figure.uml-a img,
+  figure.uml-b img { width: 82%; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    margin-bottom: 1em;
+  }
+
+  .grid-2 figure { margin: 0; }
+
+  .badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: var(--exito);
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+
+  .badge-err { background: #fee2e2; color: var(--error); border-color: #fca5a5; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 1em 0 1.4em 0;
+  }
+
+  .stat div {
+    background: var(--fondo);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .stat b { display: block; font-size: 19pt; color: var(--acento); line-height: 1.1; }
+  .stat span { font-size: 8.5pt; color: var(--suave); }
+
+  .muted { color: var(--suave); font-size: 9pt; }
+
+  .firma {
+    margin-top: 14mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18mm;
+  }
+
+  .firma div {
+    border-top: 1px solid #64748b;
+    padding-top: 3mm;
+    font-size: 9.5pt;
+    color: var(--suave);
+  }
+
+  .avoid { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="eyebrow">Miniproyecto 2 · Desarrollo de software</p>
+    <h1>Hangman</h1>
+    <div class="line"></div>
+    <p class="subtitle">Juego del ahorcado en JavaFX con arquitectura MVC,<br>persistencia en archivos de texto y pruebas automatizadas</p>
+  </div>
+
+  <dl class="cover-meta">
+    <dt>Institución</dt><dd>Universidad del Valle</dd>
+    <dt>Facultad</dt><dd>Facultad de Ingeniería</dd>
+    <dt>Curso</dt><dd>Programación Orientada a Eventos</dd>
+    <dt>Docente</dt><dd>Paola Johanna Rodríguez</dd>
+    <dt>Autor</dt><dd>Lohar Stiwar Rivas Asprilla</dd>
+    <dt>Código estudiantil</dt><dd>2536938</dd>
+    <dt>Fecha</dt><dd>2 de diciembre de 2026</dd>
+    <dt>Versión</dt><dd>1.0 · entrega final</dd>
+  </dl>
+
+  <div class="cover-foot">
+    Informe técnico del proyecto: análisis de requisitos, diseño, implementación,
+    pruebas, correcciones y enlaces de entrega.
+  </div>
+</section>
+
+<!-- ============================ ÍNDICE ============================ -->
+<section class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><span class="num">1</span><span>Introducción</span><span class="dots"></span></li>
+    <li><span class="num">2</span><span>Requisitos del sistema</span><span class="dots"></span></li>
+    <li><span class="num">3</span><span>Diseño y arquitectura</span><span class="dots"></span></li>
+    <li><span class="num">4</span><span>Reglas y lógica del juego</span><span class="dots"></span></li>
+    <li><span class="num">5</span><span>Persistencia en archivos de texto</span><span class="dots"></span></li>
+    <li><span class="num">6</span><span>Interfaz de usuario</span><span class="dots"></span></li>
+    <li><span class="num">7</span><span>Pruebas y verificación</span><span class="dots"></span></li>
+    <li><span class="num">8</span><span>Correcciones realizadas</span><span class="dots"></span></li>
+    <li><span class="num">9</span><span>Conclusiones y trabajo futuro</span><span class="dots"></span></li>
+    <li><span class="num">10</span><span>Enlaces de entrega</span><span class="dots"></span></li>
+    <li><span class="num">A</span><span>Anexo A · Instalación y ejecución</span><span class="dots"></span></li>
+    <li><span class="num">B</span><span>Anexo B · Estructura del proyecto</span><span class="dots"></span></li>
+  </ol>
+
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="section">
+  <h2>1. Introducción</h2>
+
+  <p class="lead">
+    Este documento describe el diseño, la implementación y la verificación de
+    <strong>Hangman</strong>, un juego del ahorcado desarrollado en JavaFX para
+    ejecutarse en escritorio. El jugador compite contra la computadora: esta elige
+    una palabra secreta de un archivo de texto y el jugador debe descubrirla antes
+    de agotar sus seis intentos.
+  </p>
+
+  <h3>1.1 Contexto</h3>
+  <p>
+    El proyecto corresponde al Miniproyecto 2 y tiene como propósito aplicar de
+    forma integrada los conceptos de programación orientada a objetos, interfaces
+    gráficas, manejo de archivos, arquitectura por capas y pruebas automatizadas.
+    La aplicación no utiliza base de datos: toda la información persistente vive en
+    archivos de texto plano, lo que permite inspeccionar y evaluar el formato de
+    manera directa.
+  </p>
+
+  <h3>1.2 Objetivo general</h3>
+  <p>
+    Construir un juego del ahorcado funcional en JavaFX que cumpla las reglas
+    solicitadas, persista el historial de partidas y esté respaldado por pruebas
+    automatizadas y documentación técnica.
+  </p>
+
+  <h3>1.3 Objetivos específicos</h3>
+  <ul>
+    <li>Validar el nombre del jugador antes de iniciar cada partida.</li>
+    <li>Leer las palabras desde <code>palabras.txt</code> y elegir una al azar.</li>
+    <li>Aplicar correctamente las reglas de intentos, letras repetidas y entradas inválidas.</li>
+    <li>Revelar todas las posiciones de una letra acertada y detectar victoria o derrota.</li>
+    <li>Registrar una línea por partida en <code>historial.txt</code> sin borrar las anteriores.</li>
+    <li>Mostrar el historial en la interfaz y manejar los errores de archivo.</li>
+    <li>Separar modelo, vista y controlador para facilitar el mantenimiento y las pruebas.</li>
+    <li>Documentar dos correcciones reales encontradas durante el desarrollo.</li>
+  </ul>
+
+  <h3>1.4 Alcance y limitaciones</h3>
+  <div class="two-col">
+    <div>
+      <h4>Incluido</h4>
+      <ul>
+        <li>Un jugador contra la computadora.</li>
+        <li>Seis intentos por partida.</li>
+        <li>Palabras en español, sin tildes ni espacios.</li>
+        <li>Historial local en texto plano.</li>
+        <li>Pruebas unitarias y de controlador con JUnit 5.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Fuera del alcance</h4>
+      <ul>
+        <li>Multijugador en red o base de datos.</li>
+        <li>Niveles de dificultad y categorías.</li>
+        <li>Sonido, animaciones avanzadas o puntuaciones.</li>
+        <li>Internacionalización de la interfaz.</li>
+        <li>Empaquetado como instalador nativo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>1.5 Análisis y organización del trabajo</h3>
+  <p>
+    El proyecto se abordó como un trabajo individual. Para convertir el enunciado
+    en tareas verificables se siguió un orden incremental: primero las reglas,
+    después la persistencia, luego la coordinación y al final la interfaz y la
+    documentación. Cada tarea se cerró con una verificación antes de pasar a la
+    siguiente.
+  </p>
+  <table>
+    <thead><tr><th style="width:30%">Tarea</th><th style="width:10%">Orden</th><th>Verificación</th></tr></thead>
+    <tbody>
+      <tr><td>Requisitos y escenarios de prueba</td><td>1</td><td>RF-01 a RF-12 y los 15 casos de la matriz.</td></tr>
+      <tr><td>Modelo <code>Partida</code></td><td>2</td><td><code>PartidaTest</code>: 9 pruebas.</td></tr>
+      <tr><td>Persistencia en archivos</td><td>3</td><td><code>PalabrasArchivoTest</code> e <code>HistorialArchivoTest</code>: 13 pruebas.</td></tr>
+      <tr><td>Controlador</td><td>4</td><td><code>JuegoControllerTest</code>: 17 pruebas con dobles de vista y repositorios.</td></tr>
+      <tr><td>Vista JavaFX</td><td>5</td><td>Ejecución manual y capturas 01 a 16.</td></tr>
+      <tr><td>Evidencias y matriz</td><td>6</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/matriz-pruebas.md">matriz-pruebas.md</a>.</td></tr>
+      <tr><td>Correcciones</td><td>7</td><td>COR-01 y COR-02 con evidencia antes y después.</td></tr>
+      <tr><td>Informe y video</td><td>8</td><td>Informe en PDF y guion del video con la demo completa.</td></tr>
+    </tbody>
+  </table>
+  <p>
+    Todas las tareas fueron responsabilidad de Lohar Stiwar Rivas Asprilla, código
+    2536938. La separación en capas permitió verificar cada una sin depender de las
+    demás: las pruebas del modelo y del controlador no abren JavaFX y las de
+    persistencia usan directorios temporales.
+  </p>
+
+  <h3>1.6 Evolución y aporte personal</h3>
+  <p>
+    <strong>Una decisión que cambió.</strong> Al inicio se planteó validar las
+    palabras con <code>trim()</code> y asumir que el archivo estaba en UTF-8 sin
+    BOM. Al probar con un archivo guardado desde el Bloc de notas, la primera
+    palabra se descartaba y la aplicación respondía que no había palabras válidas.
+    Se ajustaron <code>PalabrasArchivo</code> e <code>HistorialArchivo</code> para
+    eliminar el BOM y se agregaron dos pruebas de regresión. El resultado se
+    comprobó repitiendo la carga con el mismo archivo, ejecutando las 39 pruebas y
+    comparando la captura 16 (antes) con la 03 (después). El registro completo está
+    en <a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/correcciones/registro-01-bom-palabras.md">COR-01</a>.
+  </p>
+  <p>
+    <strong>Aporte personal.</strong> La garantía de guardado único: el campo
+    <code>registroGuardado</code> y el método <code>guardarResultadoUnaVez()</code>
+    en <a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/src/main/java/com/ahorcado/controlador/JuegoController.java"><code>JuegoController</code></a>
+    escriben una sola línea por partida, aunque el jugador siga tecleando después
+    de Victoria o Derrota. En
+    <a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/src/main/java/com/ahorcado/modelo/Partida.java"><code>Partida</code></a>
+    se concentran las reglas de intentos, letras repetidas y entradas inválidas. La
+    evidencia del cambio y de la verificación está en el registro COR-01 y en la
+    matriz de pruebas.
+  </p>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section class="section">
+  <h2>2. Requisitos del sistema</h2>
+
+  <h3>2.1 Actores</h3>
+  <table>
+    <thead><tr><th style="width:28%">Actor</th><th>Responsabilidad</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Jugador</strong></td><td>Escribe su nombre, inicia partidas, teclea letras y consulta el historial.</td></tr>
+      <tr><td><strong>Sistema</strong></td><td>Elige la palabra, aplica las reglas, dibuja el ahorcado y guarda los resultados.</td></tr>
+      <tr><td><strong>Evaluador</strong></td><td>Ejecuta la aplicación y las pruebas, revisa archivos, UML, matriz y registros de corrección.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 Requisitos funcionales</h3>
+  <table>
+    <thead>
+      <tr><th style="width:9%">ID</th><th style="width:33%">Requisito</th><th>Criterio de aceptación</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>RF-01</td><td>Nombre obligatorio y sin comas.</td><td>Al pulsar <em>Nueva partida</em>, un nombre vacío o con coma muestra error y no inicia.</td></tr>
+      <tr><td>RF-02</td><td>Leer <code>palabras.txt</code> al iniciar cada partida.</td><td>Cada partida consulta el archivo; los cambios se reflejan sin reiniciar la aplicación.</td></tr>
+      <tr><td>RF-03</td><td>Manejar archivo ausente, vacío o ilegible.</td><td>Se muestra un mensaje específico y la aplicación sigue abierta.</td></tr>
+      <tr><td>RF-04</td><td>Elegir una palabra al azar.</td><td>La palabra se selecciona con <code>Random</code> entre las palabras válidas.</td></tr>
+      <tr><td>RF-05</td><td>Seis intentos; cada fallo nuevo descuenta uno.</td><td>Contador visible de 6 a 0; el sexto fallo produce derrota.</td></tr>
+      <tr><td>RF-06</td><td>Letra repetida o dato inválido no descuenta.</td><td>El contador permanece igual y se informa el motivo.</td></tr>
+      <tr><td>RF-07</td><td>Teclado directo, sin campo de confirmación.</td><td>La letra se procesa con <code>KEY_TYPED</code> a nivel de escena.</td></tr>
+      <tr><td>RF-08</td><td>Revelar todas las posiciones de una letra acertada.</td><td>Todas las apariciones cambian de <code>_</code> a la letra en mayúscula.</td></tr>
+      <tr><td>RF-09</td><td>Victoria, derrota, revelar palabra y bloquear jugadas.</td><td>Al terminar se muestra el resultado, la palabra y se ignora cualquier letra posterior.</td></tr>
+      <tr><td>RF-10</td><td>Una línea por partida en <code>historial.txt</code>.</td><td>Formato <code>nombre,palabra,resultado,errores</code>; se conservan las líneas previas.</td></tr>
+      <tr><td>RF-11</td><td>Ver historial en la interfaz.</td><td>Tabla con los registros; si no existe el archivo, se indica; si falla la lectura, se informa.</td></tr>
+      <tr><td>RF-12</td><td>Si falla el guardado, el resultado sigue visible.</td><td>El mensaje de victoria o derrota permanece junto al error de escritura.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 Requisitos no funcionales</h3>
+  <table>
+    <thead><tr><th style="width:22%">Categoría</th><th>Requisito y evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>Usabilidad</td><td>Mensajes claros por tipo (info, éxito, error), foco automático y teclado directo. Evidencias 01-16.</td></tr>
+      <tr><td>Mantenibilidad</td><td>Arquitectura MVC, paquetes por responsabilidad, controlador sin JavaFX y 39 pruebas automatizadas.</td></tr>
+      <tr><td>Robustez</td><td>Errores de archivo controlados con excepciones propias; líneas corruptas ignoradas sin perder el resto.</td></tr>
+      <tr><td>Portabilidad</td><td>Java 21+, JavaFX 21.0.5 y Maven Wrapper incluido; funciona en Windows, Linux y macOS.</td></tr>
+      <tr><td>Integridad</td><td>Escritura con <code>APPEND</code> y una sola línea por partida, controlada por <code>registroGuardado</code>.</td></tr>
+      <tr><td>Rendimiento</td><td>Archivos pequeños; lectura y escritura instantáneas. Sin bloqueos de interfaz.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.4 Casos de uso principales</h3>
+  <table>
+    <thead><tr><th style="width:16%">Caso</th><th style="width:30%">Flujo principal</th><th>Alternativas</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>CU-01</strong><br>Iniciar partida</td>
+        <td>El jugador escribe el nombre y pulsa <em>Nueva partida</em>. El sistema valida, lee el archivo, elige la palabra y muestra las casillas.</td>
+        <td>Nombre vacío o con coma; archivo ausente, vacío, ilegible o sin palabras válidas.</td>
+      </tr>
+      <tr>
+        <td><strong>CU-02</strong><br>Probar letra</td>
+        <td>El jugador teclea una letra. El sistema actualiza casillas, intentos, letras probadas y dibujo.</td>
+        <td>Letra repetida, carácter inválido, partida finalizada.</td>
+      </tr>
+      <tr>
+        <td><strong>CU-03</strong><br>Finalizar partida</td>
+        <td>Se revelan todas las letras (victoria) o se llega a seis errores (derrota). Se guarda el registro una vez.</td>
+        <td>Falla el guardado: se mantiene el resultado visible y se informa el error.</td>
+      </tr>
+      <tr>
+        <td><strong>CU-04</strong><br>Ver historial</td>
+        <td>El jugador pulsa <em>Ver historial</em> y el sistema llena la tabla.</td>
+        <td>Archivo inexistente, vacío, con líneas corruptas o ilegible.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section class="section">
+  <h2>3. Diseño y arquitectura</h2>
+
+  <p class="lead">
+    La aplicación sigue el patrón <strong>Modelo–Vista–Controlador</strong>. Cada
+    capa tiene una responsabilidad única y se comunica mediante interfaces, lo que
+    permite sustituir la interfaz gráfica o la persistencia sin alterar las reglas
+    del juego.
+  </p>
+
+  <h3>3.1 Capas y responsabilidades</h3>
+  <table>
+    <thead><tr><th style="width:17%">Capa</th><th style="width:33%">Clases</th><th>Responsabilidad</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Modelo</strong></td><td><code>Partida</code>, <code>EstadoPartida</code>, <code>TipoResultado</code>, <code>RegistroHistorial</code></td><td>Reglas del juego, estado de la partida y estructura del registro. No conoce JavaFX ni archivos.</td></tr>
+      <tr><td><strong>Persistencia</strong></td><td><code>RepositorioPalabras</code>, <code>RepositorioHistorial</code>, <code>PalabrasArchivo</code>, <code>HistorialArchivo</code></td><td>Lectura y escritura de los archivos, validación de contenido y excepciones propias.</td></tr>
+      <tr><td><strong>Controlador</strong></td><td><code>JuegoController</code></td><td>Valida el nombre, inicia partidas, procesa letras, guarda una vez y consulta el historial.</td></tr>
+      <tr><td><strong>Vista</strong></td><td><code>ahorcado.fxml</code>, <code>estilos.css</code>, <code>VistaJuegoController</code>, <code>VistaJuego</code>, <code>EstadoJuego</code>, <code>TipoMensaje</code></td><td>Presentación, eventos de teclado, dibujo del ahorcado y tabla de historial.</td></tr>
+      <tr><td><strong>Aplicación</strong></td><td><code>AhorcadoApp</code></td><td>Carga el FXML, aplica los estilos y muestra la escena.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Flujo de una jugada</h3>
+  <ol>
+    <li>La escena captura <code>KeyEvent.KEY_TYPED</code> y descarta caracteres de control.</li>
+    <li><code>VistaJuegoController</code> comprueba que exista una partida activa y llama a <code>JuegoController.manejarLetra</code>.</li>
+    <li>El controlador delega en <code>Partida.probarLetra</code>, que normaliza la letra y aplica las reglas.</li>
+    <li>El controlador construye un <code>EstadoJuego</code> inmutable y lo entrega a la vista.</li>
+    <li>La vista redibuja casillas, corazones, letras probadas, mensaje y ahorcado.</li>
+    <li>Si la partida terminó, el controlador guarda el registro una sola vez y revela la palabra.</li>
+  </ol>
+
+  <h3>3.3 Decisiones de diseño</h3>
+  <table>
+    <thead><tr><th style="width:30%">Decisión</th><th>Justificación</th></tr></thead>
+    <tbody>
+      <tr><td>Controlador sin dependencias JavaFX</td><td>Permite probar todas las reglas de aplicación con JUnit y dobles, sin abrir una ventana.</td></tr>
+      <tr><td>Interfaz <code>VistaJuego</code></td><td>Desacopla el controlador de la implementación FXML y facilita la creación de una vista falsa en las pruebas.</td></tr>
+      <tr><td><code>EstadoJuego</code> como <em>record</em></td><td>Es una fotografía inmutable; la vista no puede modificar el modelo por accidente.</td></tr>
+      <tr><td>Repositorios como interfaces</td><td>La persistencia se puede sustituir por dobles o por otra implementación sin tocar el controlador.</td></tr>
+      <tr><td><code>Partida</code> como única fuente de reglas</td><td>Evita duplicar la lógica entre controlador y vista; las pruebas del modelo cubren los casos límite.</td></tr>
+      <tr><td>Filtro de teclado a nivel de escena</td><td>Cumple el requisito de teclado directo y evita que las letras se escriban en el campo de nombre.</td></tr>
+      <tr><td>Excepciones de persistencia propias</td><td>La vista recibe mensajes comprensibles en lugar de trazas técnicas.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Ventaja principal:</strong> el núcleo del juego (<code>Partida</code>) y la
+    coordinación (<code>JuegoController</code>) se prueban de forma determinista con
+    una semilla fija y dobles de prueba, mientras la interfaz se verifica con capturas.
+  </div>
+
+  <h3>3.4 Diagramas de clases</h3>
+  <p>
+    Para que el detalle sea legible en el informe, el diagrama se presenta en tres
+    vistas: modelo, MVC y persistencia. La versión completa, con todas las clases y
+    relaciones en una sola imagen, está en
+    <a href="uml/clases.png"><code>docs/uml/clases.png</code></a>.
+  </p>
+
+  <figure class="uml-a">
+    <img src="uml/modelo.png" alt="Diagrama de clases del modelo">
+    <figcaption>Figura 1a. Modelo: <code>Partida</code> aplica las reglas y no conoce JavaFX ni los archivos.</figcaption>
+  </figure>
+
+  <figure class="uml-b">
+    <img src="uml/mvc.png" alt="Diagrama de clases de la vista y el controlador">
+    <figcaption>Figura 1b. MVC: el controlador depende de <code>VistaJuego</code> y de los repositorios, no de implementaciones concretas.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="uml/persistencia.png" alt="Diagrama de clases de la persistencia">
+    <figcaption>Figura 1c. Persistencia: interfaces, implementaciones de archivo y excepciones propias.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="section">
+  <h2>4. Reglas y lógica del juego</h2>
+
+  <h3>4.1 Constantes y estados</h3>
+  <p>
+    La constante <code>Partida.MAX_ERRORES = 6</code> define el límite. El estado se
+    representa con el enum <code>EstadoPartida</code>:
+  </p>
+  <table>
+    <thead><tr><th style="width:22%">Estado</th><th style="width:20%">Etiqueta</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td><code>EN_CURSO</code></td><td>En curso</td><td>La partida acepta letras y aún no se alcanzó el límite.</td></tr>
+      <tr><td><code>VICTORIA</code></td><td>Victoria</td><td>Todas las letras de la palabra fueron reveladas.</td></tr>
+      <tr><td><code>DERROTA</code></td><td>Derrota</td><td>Se acumularon seis errores.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Algoritmo de una letra</h3>
+  <pre><code>probarLetra(letra):
+    si estado está finalizado:        return PARTIDA_FINALIZADA
+    normalizada = minúscula(letra)
+    si normalizada no es letra:       return INVALIDA
+    si normalizada ya fue probada:    return YA_PROBADA
+
+    agregar normalizada a letrasProbadas
+    si normalizada está en la palabra:
+        si todas las letras están reveladas:
+            estado = VICTORIA
+        return ACIERTO
+
+    errores = errores + 1
+    si errores &gt;= 6:
+        estado = DERROTA
+    return FALLO</code></pre>
+
+  <p>
+    El orden de las validaciones es importante: primero se comprueba si la partida
+    terminó, luego si el carácter es una letra, después si ya se probó y solo al
+    final se descuenta un intento. Así se garantiza que una letra repetida o un
+    carácter inválido nunca consuman intentos.
+  </p>
+
+  <h3>4.3 Efecto de cada tipo de jugada</h3>
+  <table>
+    <thead><tr><th style="width:20%">Jugada</th><th style="width:18%">Resultado</th><th style="width:18%">¿Descuenta?</th><th>Efecto en la interfaz</th></tr></thead>
+    <tbody>
+      <tr><td>Letra nueva correcta</td><td><code>ACIERTO</code></td><td>No</td><td>Revela todas sus posiciones; mensaje de éxito.</td></tr>
+      <tr><td>Letra nueva incorrecta</td><td><code>FALLO</code></td><td>Sí, uno</td><td>Dibuja la siguiente parte del ahorcado; quedan menos intentos.</td></tr>
+      <tr><td>Letra ya probada</td><td><code>YA_PROBADA</code></td><td>No</td><td>Mensaje informativo; el estado no cambia.</td></tr>
+      <tr><td>Carácter no alfabético</td><td><code>INVALIDA</code></td><td>No</td><td>Mensaje de error; el estado no cambia.</td></tr>
+      <tr><td>Jugada tras finalizar</td><td><code>PARTIDA_FINALIZADA</code></td><td>No</td><td>Mensaje para iniciar otra partida; no se guarda de nuevo.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.4 Traza de ejemplo con la palabra «palabra»</h3>
+  <table>
+    <thead><tr><th>#</th><th>Entrada</th><th>Casillas</th><th>Errores</th><th>Intentos</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>a</code></td><td><code>_ A _ A _ _ A</code></td><td>0</td><td>6</td><td>En curso</td></tr>
+      <tr><td>2</td><td><code>z</code></td><td><code>_ A _ A _ _ A</code></td><td>1</td><td>5</td><td>En curso</td></tr>
+      <tr><td>3</td><td><code>z</code> (repetida)</td><td><code>_ A _ A _ _ A</code></td><td>1</td><td>5</td><td>En curso</td></tr>
+      <tr><td>4</td><td><code>1</code> (inválida)</td><td><code>_ A _ A _ _ A</code></td><td>1</td><td>5</td><td>En curso</td></tr>
+      <tr><td>5</td><td><code>p</code>, <code>l</code>, <code>b</code>, <code>r</code></td><td><code>P A L A B R A</code></td><td>1</td><td>5</td><td>Victoria</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Regla clave:</strong> solo una letra nueva que no pertenece a la palabra
+    descuenta un intento. La traza anterior se reproduce en las capturas 03 a 07 y
+    en las pruebas <code>revelaTodasLasPosicionesDeUnaLetraRepetida</code> y
+    <code>letraIncorrectaDescuentaYRepetidaNoDescuenta</code>.
+  </div>
+
+  <h3>4.5 Traza de una derrota</h3>
+  <p>
+    La misma palabra, jugada con seis letras que no aparecen en ella, muestra el
+    límite del juego: al sexto error la partida termina, se revela la palabra y se
+    guarda el registro con el total de errores.
+  </p>
+  <table>
+    <thead><tr><th>#</th><th>Entrada</th><th>Casillas</th><th>Errores</th><th>Intentos</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>a</code></td><td><code>_ A _ A _ _ A</code></td><td>0</td><td>6</td><td>En curso</td></tr>
+      <tr><td>2</td><td><code>z</code></td><td><code>_ A _ A _ _ A</code></td><td>1</td><td>5</td><td>En curso</td></tr>
+      <tr><td>3</td><td><code>q</code></td><td><code>_ A _ A _ _ A</code></td><td>2</td><td>4</td><td>En curso</td></tr>
+      <tr><td>4</td><td><code>w</code></td><td><code>_ A _ A _ _ A</code></td><td>3</td><td>3</td><td>En curso</td></tr>
+      <tr><td>5</td><td><code>k</code></td><td><code>_ A _ A _ _ A</code></td><td>4</td><td>2</td><td>En curso</td></tr>
+      <tr><td>6</td><td><code>j</code></td><td><code>_ A _ A _ _ A</code></td><td>5</td><td>1</td><td>En curso</td></tr>
+      <tr><td>7</td><td><code>x</code></td><td><code>P A L A B R A</code></td><td>6</td><td>0</td><td>Derrota</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="section">
+  <h2>5. Persistencia en archivos de texto</h2>
+
+  <p class="lead">
+    La aplicación usa dos archivos ubicados en la carpeta de ejecución. No requiere
+    base de datos ni configuración adicional; el formato es legible y verificable
+    con cualquier editor de texto.
+  </p>
+
+  <h3>5.1 <code>palabras.txt</code></h3>
+  <p>
+    Contiene una palabra por línea, en minúsculas y sin tildes. El proyecto incluye
+    20 palabras. Al cargar, se ignoran las líneas vacías y las que contienen
+    caracteres que no sean letras; además se elimina un posible BOM UTF-8. Todos los
+    archivos se leen y escriben en UTF-8; se recomienda guardarlos sin BOM, aunque la
+    aplicación lo tolera.
+  </p>
+  <pre><code>palabra
+computadora
+programacion
+java
+ventana
+...</code></pre>
+
+  <table>
+    <thead><tr><th style="width:38%">Situación</th><th>Comportamiento</th></tr></thead>
+    <tbody>
+      <tr><td>El archivo no existe</td><td><code>ArchivoPalabrasException</code>: «No se encontró el archivo palabras.txt.»</td></tr>
+      <tr><td>El archivo está vacío</td><td>«El archivo palabras.txt está vacío.»</td></tr>
+      <tr><td>No hay palabras válidas</td><td>«El archivo palabras.txt no contiene palabras válidas.»</td></tr>
+      <tr><td>No se puede leer</td><td>«No se pudo leer palabras.txt.» con la causa original.</td></tr>
+      <tr><td>Hay BOM UTF-8</td><td>Se elimina antes de validar; la primera palabra se conserva.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 <code>historial.txt</code></h3>
+  <p>
+    Cada partida finalizada agrega exactamente una línea con el formato
+    <code>nombre,palabra,resultado,errores</code>. La escritura usa
+    <code>StandardOpenOption.CREATE</code> y <code>APPEND</code>, por lo que las
+    líneas anteriores se conservan. El nombre no puede contener comas, lo que
+    protege la integridad del formato.
+  </p>
+  <pre><code>Sara,palabra,Victoria,1
+Luis,palabra,Derrota,6</code></pre>
+
+  <p>
+    La lectura tolera líneas vacías, líneas corruptas y un BOM al inicio. Una línea
+    con menos o más de cuatro campos se descarta sin impedir que se muestren las
+    demás. Si el archivo no existe, la interfaz lo indica de forma explícita.
+  </p>
+
+  <h3>5.3 Garantía de una sola línea por partida</h3>
+  <p>
+    El controlador mantiene la bandera <code>registroGuardado</code>. Al finalizar
+    la partida se llama a <code>guardarResultadoUnaVez()</code>; si ya se guardó, la
+    operación se omite. Aunque el jugador pulse teclas después de la victoria o la
+    derrota, el archivo no recibe líneas duplicadas. Esta regla está cubierta por
+    <code>victoriaGuardaUnaSolaLineaYNoProcesaMasJugadas</code> y
+    <code>derrotaAlSextoErrorGuardaElRegistro</code>.
+  </p>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section class="section">
+  <h2>6. Interfaz de usuario</h2>
+
+  <p class="lead">
+    La ventana mide 1200 × 620 y se organiza en dos tarjetas: a la izquierda el
+    juego y el ahorcado; a la derecha el estado, el historial y las acciones. La
+    tipografía y los colores buscan que el estado de la partida se lea de un vistazo.
+  </p>
+
+  <h3>6.1 Elementos principales</h3>
+  <table>
+    <thead><tr><th style="width:26%">Elemento</th><th>Función</th></tr></thead>
+    <tbody>
+      <tr><td>Campo de nombre + <em>Nueva partida</em></td><td>Identifica al jugador y reinicia la partida. El campo se deshabilita mientras hay una partida activa.</td></tr>
+      <tr><td>Casillas de la palabra</td><td>Una casilla por letra; las no reveladas muestran <code>_</code>.</td></tr>
+      <tr><td>Corazones e intentos</td><td>Seis corazones; se apagan a medida que se cometen errores. El contador cambia a color de alerta con dos o menos intentos.</td></tr>
+      <tr><td>Lienzo del ahorcado</td><td>Dibuja base, poste, viga y cuerda; agrega cabeza, tronco, brazos y piernas con cada error.</td></tr>
+      <tr><td>Letras probadas</td><td>Lista ordenada de letras ya utilizadas.</td></tr>
+      <tr><td>Mensaje de estado</td><td>Informa aciertos, fallos, repeticiones, entradas inválidas, victoria, derrota y errores de archivo.</td></tr>
+      <tr><td>Tabla de historial</td><td>Nombre, palabra, resultado y errores; las filas se colorean según el resultado.</td></tr>
+      <tr><td><em>Ver historial</em></td><td>Lee el archivo y actualiza la tabla y el mensaje inferior.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Teclado directo</h3>
+  <p>
+    La escena registra un filtro <code>KEY_TYPED</code>. Cuando hay una partida
+    activa, cualquier letra se procesa y se consume para que no se escriba en el
+    campo de nombre. Los caracteres de control (Enter, Tab, Retroceso) se ignoran.
+    No existe campo de confirmación ni botón «Probar letra», tal como exige el
+    requisito RF-07.
+  </p>
+
+  <h3>6.3 Capturas de la partida</h3>
+  <div class="grid-2">
+    <figure>
+      <img src="evidencias/01-inicio.png" alt="Pantalla inicial">
+      <figcaption>Figura 2. Pantalla inicial, sin partida activa.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/02-partida-iniciada.png" alt="Partida iniciada">
+      <figcaption>Figura 3. Partida iniciada: casillas ocultas y 6/6 intentos.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/03-acierto-letra-a.png" alt="Acierto de la letra A">
+      <figcaption>Figura 4. La letra A revela sus tres posiciones sin descontar intento.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/04-primer-fallo.png" alt="Primer fallo">
+      <figcaption>Figura 5. Primer fallo: se dibuja la cabeza y quedan 5 intentos.</figcaption>
+    </figure>
+  </div>
+
+  <h3>6.4 Estados de victoria y derrota</h3>
+  <div class="grid-2">
+    <figure>
+      <img src="evidencias/07-victoria.png" alt="Victoria">
+      <figcaption>Figura 6. Victoria: palabra revelada y resultado visible.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/09-derrota.png" alt="Derrota">
+      <figcaption>Figura 7. Derrota al sexto error: palabra revelada y 0/6 intentos.</figcaption>
+    </figure>
+  </div>
+
+  <p>
+    En ambos estados la palabra secreta se muestra completa, el campo de nombre se
+    habilita y la partida deja de aceptar letras. El mensaje indica el resultado y
+    la cantidad de errores; si el guardado falla, el resultado se mantiene visible y
+    se agrega la explicación del error.
+  </p>
+
+  <h3>6.5 Historial en pantalla</h3>
+  <div class="grid-2">
+    <figure>
+      <img src="evidencias/08-historial-victoria.png" alt="Historial con una partida">
+      <figcaption>Figura 8. Historial con una partida guardada.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/10-historial-dos-partidas.png" alt="Historial con dos partidas">
+      <figcaption>Figura 9. Dos partidas: la primera línea se conserva.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section class="section">
+  <h2>7. Pruebas y verificación</h2>
+
+  <p class="lead">
+    La estrategia combina pruebas unitarias del modelo, pruebas del controlador con
+    dobles de vista y repositorios, pruebas de persistencia con directorios
+    temporales y verificación manual de la interfaz con capturas.
+  </p>
+
+  <div class="stat">
+    <div><b>39</b><span>pruebas automatizadas</span></div>
+    <div><b>0</b><span>fallos / errores</span></div>
+    <div><b>4</b><span>clases de prueba</span></div>
+    <div><b>15</b><span>casos manuales</span></div>
+  </div>
+
+  <h3>7.1 Distribución de las pruebas</h3>
+  <table>
+    <thead><tr><th style="width:30%">Clase</th><th style="width:12%">Cantidad</th><th>Qué cubre</th></tr></thead>
+    <tbody>
+      <tr><td><code>PartidaTest</code></td><td>9</td><td>Aciertos, fallos, repeticiones, entradas inválidas, victoria, derrota, bloqueo y normalización.</td></tr>
+      <tr><td><code>JuegoControllerTest</code></td><td>17</td><td>Validación del nombre, inicio, mensajes, guardado único, historial, errores de archivo y reinicio.</td></tr>
+      <tr><td><code>PalabrasArchivoTest</code></td><td>6</td><td>Lectura, normalización, BOM, archivo ausente, vacío, sin palabras válidas e ilegible.</td></tr>
+      <tr><td><code>HistorialArchivoTest</code></td><td>7</td><td>Append, creación, error de escritura, líneas corruptas, BOM y formato exacto.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.2 Pruebas representativas</h3>
+  <table>
+    <thead><tr><th style="width:34%">Prueba</th><th>Qué demuestra</th></tr></thead>
+    <tbody>
+      <tr><td><code>revelaTodasLasPosicionesDeLaLetraAcertada</code></td><td>La letra <code>a</code> actualiza las posiciones 2, 4 y 7 de «palabra» en la vista.</td></tr>
+      <tr><td><code>letraIncorrectaDescuentaYRepetidaNoDescuenta</code></td><td>El primer <code>z</code> baja a 5; el segundo no modifica el contador.</td></tr>
+      <tr><td><code>datoInvalidoNoDescuentaIntento</code></td><td>El carácter <code>1</code> produce <code>INVALIDA</code> y conserva los 6 intentos.</td></tr>
+      <tr><td><code>victoriaGuardaUnaSolaLineaYNoProcesaMasJugadas</code></td><td>Se guarda un registro y una letra posterior no genera otra escritura.</td></tr>
+      <tr><td><code>siFallaElGuardadoMantieneVisibleElResultado</code></td><td>El mensaje de victoria sigue visible junto al error de escritura.</td></tr>
+      <tr><td><code>dosPartidasAgreganDosLineasSinBorrarLaPrimera</code></td><td>El modo append conserva el orden y las líneas previas.</td></tr>
+      <tr><td><code>leeArchivoConBomAlInicio</code></td><td>Regresión de COR-01: el BOM no invalida la primera palabra.</td></tr>
+      <tr><td><code>ignoraLineasCorruptasSinPerderLasValidas</code></td><td>Una línea con formato incorrecto no oculta el resto del historial.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.3 Verificación manual</h3>
+  <p>
+    Los 15 casos manuales se ejecutaron sobre la aplicación real y se documentaron
+    en la <a href="matriz-pruebas.md">matriz de pruebas</a>. Las capturas 11 a 14
+    evidencian el manejo de errores y la 15, el historial inexistente:
+  </p>
+  <div class="grid-2">
+    <figure>
+      <img src="evidencias/11-error-archivo-ausente.png" alt="Error: archivo ausente">
+      <figcaption>Figura 10. <code>palabras.txt</code> ausente: mensaje específico, sin cerrar la app.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/12-error-archivo-vacio.png" alt="Error: archivo vacío">
+      <figcaption>Figura 11. <code>palabras.txt</code> vacío: se distingue del archivo ausente.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/13-error-nombre-vacio.png" alt="Error: nombre vacío">
+      <figcaption>Figura 12. Nombre vacío rechazado antes de leer el archivo.</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/14-error-nombre-coma.png" alt="Error: nombre con coma">
+      <figcaption>Figura 13. Nombre con coma rechazado para proteger el formato.</figcaption>
+    </figure>
+  </div>
+
+  <h3>7.4 Ejecución</h3>
+  <pre><code>mvnw.cmd test
+
+Tests run: 39, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS</code></pre>
+
+  <p class="muted">
+    Los reportes detallados se generan en <code>target/surefire-reports/</code>.
+    La matriz completa, con la trazabilidad requisito → prueba, está en
+    <a href="matriz-pruebas.md">docs/matriz-pruebas.md</a>.
+  </p>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="section">
+  <h2>8. Correcciones realizadas</h2>
+
+  <p class="lead">
+    Durante la preparación de las evidencias se encontraron dos defectos reales.
+    Ambos se corrigieron, se verificaron y se documentaron con su causa, su
+    corrección y su evidencia.
+  </p>
+
+  <h3>8.1 COR-01 · BOM UTF-8 en los archivos de texto</h3>
+  <table>
+    <thead><tr><th style="width:20%">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Síntoma</td><td>«El archivo palabras.txt no contiene palabras válidas» con un archivo que sí tenía palabras.</td></tr>
+      <tr><td>Causa</td><td>El BOM (<code>U+FEFF</code>) al inicio de la primera línea no es una letra; la validación descartaba esa palabra.</td></tr>
+      <tr><td>Corrección</td><td><code>quitarBom()</code> en <code>PalabrasArchivo</code> y limpieza equivalente en <code>HistorialArchivo</code>.</td></tr>
+      <tr><td>Regresión</td><td><code>leeArchivoConBomAlInicio</code> y <code>leePrimeraLineaConBom</code>.</td></tr>
+      <tr><td>Estado</td><td><span class="badge">Corregido y verificado</span></td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    La corrección es retrocompatible: los archivos sin BOM se procesan igual que
+    antes. Si se elimina la limpieza, las dos pruebas de regresión fallan, lo que
+    evita que el defecto reaparezca en una refactorización.
+  </p>
+
+  <figure>
+    <img src="evidencias/16-correccion-bom-antes.png" alt="Reproducción del defecto del BOM">
+    <figcaption>Figura 14. Antes: el mismo archivo con la palabra «palabra» se rechaza por el BOM. Tras la corrección, la figura 3 muestra la partida iniciada con ese archivo.</figcaption>
+  </figure>
+
+  <h3>8.2 COR-02 · Mensaje del historial recortado</h3>
+  <table>
+    <thead><tr><th style="width:20%">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Síntoma</td><td>El aviso «Aún no existe historial.txt…» terminaba en puntos suspensivos.</td></tr>
+      <tr><td>Causa</td><td>El <code>Label</code> tenía <code>wrapText</code> pero no ancho preferido ni altura mínima; el contenedor lo recortaba.</td></tr>
+      <tr><td>Corrección</td><td><code>prefWidth</code>/<code>maxWidth</code> y <code>minHeight="56"</code> en los mensajes de juego e historial.</td></tr>
+      <tr><td>Verificación</td><td>Comparación visual antes/después en la aplicación real.</td></tr>
+      <tr><td>Estado</td><td><span class="badge">Corregido y verificado</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <figure>
+      <img src="evidencias/15-historial-inexistente-antes.png" alt="Mensaje recortado antes de la corrección">
+      <figcaption>Figura 15. Antes: el mensaje termina en «…».</figcaption>
+    </figure>
+    <figure>
+      <img src="evidencias/15-historial-inexistente.png" alt="Mensaje completo después de la corrección">
+      <figcaption>Figura 16. Después: el mensaje se muestra completo en dos líneas.</figcaption>
+    </figure>
+  </div>
+
+  <p class="muted">
+    Los registros completos, con reproducción paso a paso y fragmentos de código,
+    están en <a href="correcciones/registro-01-bom-palabras.md">COR-01</a> y
+    <a href="correcciones/registro-02-mensaje-historial.md">COR-02</a>.
+  </p>
+</section>
+
+<!-- ============================ 9 ============================ -->
+<section class="section">
+  <h2>9. Conclusiones y trabajo futuro</h2>
+
+  <h3>9.1 Cumplimiento</h3>
+  <p>
+    La aplicación cumple los doce requisitos funcionales definidos. El nombre se
+    valida, las palabras se leen en cada partida, los intentos se descuentan solo
+    con fallos nuevos, las letras acertadas se revelan completas, los estados de
+    victoria y derrota bloquean la partida y el historial se guarda una sola vez
+    por partida con el formato solicitado. Los errores de archivo se manejan sin
+    cerrar la aplicación y el resultado permanece visible si el guardado falla.
+  </p>
+
+  <h3>9.2 Calidad del diseño</h3>
+  <p>
+    La separación MVC permitió probar el modelo y el controlador sin abrir JavaFX.
+    Las interfaces de vista y de repositorios facilitaron los dobles de prueba y
+    aislaron los cambios de formato. El resultado es un código pequeño, legible y
+    con responsabilidades claras: <code>Partida</code> aplica las reglas,
+    <code>JuegoController</code> coordina y la vista solo dibuja.
+  </p>
+
+  <h3>9.3 Aprendizajes</h3>
+  <ul>
+    <li>Los detalles de codificación (BOM) pueden romper validaciones que parecen correctas.</li>
+    <li>Una prueba de regresión vale más que una corrección sin evidencia.</li>
+    <li>Los mensajes variables deben probarse con su longitud máxima, no solo con el texto por defecto.</li>
+    <li>Separar la vista del controlador reduce el costo de probar las reglas.</li>
+    <li>El modo <code>APPEND</code> y una bandera de guardado evitan duplicados y pérdida de historial.</li>
+  </ul>
+
+  <h3>9.4 Declaración de uso de inteligencia artificial</h3>
+  <p>
+    Se utilizó un asistente de inteligencia artificial integrado en el entorno de
+    desarrollo (OpenCode) como apoyo durante la construcción del proyecto. La
+    herramienta se empleó para contrastar el enunciado con la lista de requisitos,
+    proponer la estructura MVC y los borradores de las clases, redactar y revisar
+    las pruebas JUnit, y preparar la documentación, la matriz de pruebas y este
+    informe.
+  </p>
+  <table>
+    <thead><tr><th style="width:28%">Aspecto</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Herramienta</td><td>Asistente de IA de OpenCode (modelo DeepSeek V4.1 Flash Free).</td></tr>
+      <tr><td>Para qué se utilizó</td><td>Diseño de la estructura MVC, borradores de código, pruebas, documentación y revisión del cumplimiento del enunciado.</td></tr>
+      <tr><td>Parte con apoyo</td><td>Clases base del modelo, la persistencia y el controlador; pruebas JUnit; textos del informe y del guion.</td></tr>
+      <tr><td>Cómo se verificó</td><td>Compilación con Maven Wrapper, ejecución de <code>mvnw.cmd test</code> (39 pruebas, 0 fallos), ejecución manual de la aplicación y repetición de los 15 casos de la matriz con capturas.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">
+    El estudiante revisó el resultado, ejecutó las pruebas y aprobó la versión
+    entregada. Los comandos para reproducir la verificación están en el Anexo A.
+  </p>
+
+  <h3>9.5 Trabajo futuro</h3>
+  <table>
+    <thead><tr><th style="width:30%">Mejora</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td>Niveles de dificultad</td><td>Palabras por categoría y cantidad de intentos configurable.</td></tr>
+      <tr><td>Puntuación</td><td>Calcular puntos según errores, tiempo y longitud de la palabra.</td></tr>
+      <tr><td>Historial filtrable</td><td>Ordenar por jugador, resultado o fecha; agregar la fecha al registro.</td></tr>
+      <tr><td>Accesibilidad</td><td>Navegación completa con teclado, alto contraste y lectores de pantalla.</td></tr>
+      <tr><td>Internacionalización</td><td>Textos en recursos y palabras con tildes y Ñ.</td></tr>
+      <tr><td>Empaquetado</td><td>Generar un instalador con <code>jpackage</code> para distribución.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Conclusión final:</strong> el proyecto entrega un juego completo,
+    verificable y documentado. Las 39 pruebas automatizadas y los 15 casos
+    manuales verificados respaldan el cumplimiento de los requisitos y la calidad de
+    la implementación.
+  </div>
+</section>
+
+<!-- ============================ 10 ============================ -->
+<section class="section">
+  <h2>10. Enlaces de entrega</h2>
+
+  <p>
+    Los siguientes enlaces concentran el código, la documentación y el video del
+    proyecto.
+  </p>
+
+  <table>
+    <thead><tr><th style="width:30%">Recurso</th><th>Enlace</th></tr></thead>
+    <tbody>
+      <tr><td>Repositorio del proyecto</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman">https://github.com/lohar6/miniproyecto2-hangman</a></td></tr>
+      <tr><td>README</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/README.md">/blob/main/README.md</a></td></tr>
+      <tr><td>Video demostrativo</td><td>Pendiente de publicar en YouTube</td></tr>
+      <tr><td>Diagrama UML</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/uml/clases.png">/docs/uml/clases.png</a></td></tr>
+      <tr><td>Matriz de pruebas</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/matriz-pruebas.md">/docs/matriz-pruebas.md</a></td></tr>
+      <tr><td>Registro COR-01</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/correcciones/registro-01-bom-palabras.md">/docs/correcciones/registro-01-bom-palabras.md</a></td></tr>
+      <tr><td>Registro COR-02</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/correcciones/registro-02-mensaje-historial.md">/docs/correcciones/registro-02-mensaje-historial.md</a></td></tr>
+      <tr><td>Guion del video</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/blob/main/docs/guion-video.md">/docs/guion-video.md</a></td></tr>
+      <tr><td>Evidencias</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/tree/main/docs/evidencias">/docs/evidencias</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.1 Commits de las correcciones</h3>
+  <table>
+    <thead><tr><th style="width:22%">Corrección</th><th>Enlace</th></tr></thead>
+    <tbody>
+      <tr><td>COR-01 · BOM</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/commits/main">Historial de commits del repositorio</a></td></tr>
+      <tr><td>COR-02 · Mensaje recortado</td><td><a href="https://github.com/lohar6/miniproyecto2-hangman/commits/main">Historial de commits del repositorio</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.2 Datos del autor</h3>
+  <table>
+    <tbody>
+      <tr><th style="width:28%">Institución</th><td>Universidad del Valle</td></tr>
+      <tr><th>Facultad</th><td>Facultad de Ingeniería</td></tr>
+      <tr><th>Curso</th><td>Programación Orientada a Eventos</td></tr>
+      <tr><th>Docente</th><td>Paola Johanna Rodríguez</td></tr>
+      <tr><th>Estudiante</th><td>Lohar Stiwar Rivas Asprilla</td></tr>
+      <tr><th>Código estudiantil</th><td>2536938</td></tr>
+      <tr><th>Fecha de entrega</th><td>2 de diciembre de 2026</td></tr>
+    </tbody>
+  </table>
+
+  <div class="firma">
+    <div>Firma del estudiante</div>
+  </div>
+</section>
+
+<!-- ============================ ANEXO A ============================ -->
+<section class="section">
+  <h2>Anexo A · Instalación y ejecución</h2>
+
+  <h3>A.1 Requisitos</h3>
+  <table>
+    <thead><tr><th style="width:26%">Componente</th><th>Versión / nota</th></tr></thead>
+    <tbody>
+      <tr><td>JDK</td><td>21 o superior (probado con Temurin 25).</td></tr>
+      <tr><td>JavaFX</td><td>21.0.5; Maven lo descarga automáticamente.</td></tr>
+      <tr><td>Maven</td><td>3.9.9 incluido con Maven Wrapper (<code>mvnw</code>).</td></tr>
+      <tr><td>Sistema operativo</td><td>Windows, Linux o macOS con entorno gráfico.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>A.2 Ejecutar el juego</h3>
+  <pre><code># Windows
+ejecutar.bat
+mvnw.cmd javafx:run
+
+# Linux / macOS
+./mvnw javafx:run</code></pre>
+
+  <p>
+    La aplicación debe ejecutarse desde la carpeta raíz del proyecto, porque
+    <code>palabras.txt</code> e <code>historial.txt</code> se buscan en el directorio
+    de trabajo.
+  </p>
+
+  <h3>A.3 Ejecutar las pruebas</h3>
+  <pre><code># Windows
+probar.bat
+mvnw.cmd test
+
+# Linux / macOS
+./mvnw test</code></pre>
+
+  <p>Resultado esperado:</p>
+  <pre><code>Tests run: 39, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS</code></pre>
+
+  <h3>A.4 Generar el PDF de este informe</h3>
+  <p>
+    El informe se mantiene en HTML para facilitar los cambios. El script
+    <code>docs/generar-informe.ps1</code> toma <code>docs/informe.html</code> y
+    genera el PDF con Microsoft Edge en modo sin interfaz:
+  </p>
+  <pre><code>powershell -ExecutionPolicy Bypass -File docs\generar-informe.ps1</code></pre>
+
+  <h3>A.5 Solución de problemas</h3>
+  <table>
+    <thead><tr><th style="width:34%">Problema</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td>«No se encontró el archivo palabras.txt»</td><td>Ejecutar desde la raíz del proyecto y verificar que el archivo exista.</td></tr>
+      <tr><td>«no contiene palabras válidas»</td><td>Revisar que cada línea tenga solo letras; guardar como UTF-8 sin BOM.</td></tr>
+      <tr><td>No abre la ventana</td><td>Verificar <code>JAVA_HOME</code> y que el JDK sea 21 o superior.</td></tr>
+      <tr><td>Error de JavaFX al ejecutar</td><td>Usar <code>mvnw.cmd javafx:run</code>; no ejecutar la clase directamente sin el módulo.</td></tr>
+      <tr><td>El historial no aparece</td><td>Terminar una partida para que se cree el archivo; luego pulsar <em>Ver historial</em>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ ANEXO B ============================ -->
+<section class="section">
+  <h2>Anexo B · Estructura del proyecto</h2>
+
+  <pre class="arbol"><code>Miniproyecto2Hangman/
+├── palabras.txt
+├── historial.txt                  (se crea al finalizar la primera partida)
+├── pom.xml
+├── mvnw / mvnw.cmd
+├── ejecutar.bat / probar.bat
+├── README.md
+├── src/main/java/com/ahorcado/
+│   ├── app/AhorcadoApp.java
+│   ├── modelo/
+│   │   ├── Partida.java
+│   │   ├── EstadoPartida.java
+│   │   ├── TipoResultado.java
+│   │   └── RegistroHistorial.java
+│   ├── persistencia/
+│   │   ├── RepositorioPalabras.java
+│   │   ├── RepositorioHistorial.java
+│   │   ├── PalabrasArchivo.java
+│   │   ├── HistorialArchivo.java
+│   │   ├── ArchivoPalabrasException.java
+│   │   └── ArchivoHistorialException.java
+│   ├── controlador/JuegoController.java
+│   └── vista/
+│       ├── VistaJuego.java
+│       ├── VistaJuegoController.java
+│       ├── EstadoJuego.java
+│       └── TipoMensaje.java
+├── src/main/resources/com/ahorcado/vista/
+│   ├── ahorcado.fxml
+│   └── estilos.css
+├── src/test/java/com/ahorcado/
+│   ├── modelo/PartidaTest.java
+│   ├── controlador/JuegoControllerTest.java
+│   └── persistencia/
+│       ├── PalabrasArchivoTest.java
+│       └── HistorialArchivoTest.java
+└── docs/
+    ├── informe.html / informe.pdf
+    ├── matriz-pruebas.md
+    ├── guion-video.md
+    ├── uml/clases.puml|.png|.svg
+    ├── correcciones/
+    │   ├── registro-01-bom-palabras.md
+    │   └── registro-02-mensaje-historial.md
+    └── evidencias/ (17 capturas + historial-generado.txt)</code></pre>
+
+  <div class="no-break">
+    <h3>B.1 Responsabilidad de cada paquete</h3>
+    <table>
+      <thead><tr><th style="width:24%">Paquete</th><th>Contenido y propósito</th></tr></thead>
+      <tbody>
+        <tr><td><code>app</code></td><td>Punto de entrada; carga FXML, estilos y muestra la escena.</td></tr>
+        <tr><td><code>modelo</code></td><td>Reglas puras del juego y estructuras de datos; sin dependencias de UI.</td></tr>
+        <tr><td><code>persistencia</code></td><td>Contratos e implementaciones de archivos; traduce errores de E/S a excepciones propias.</td></tr>
+        <tr><td><code>controlador</code></td><td>Orquesta el flujo, valida entradas y decide cuándo guardar.</td></tr>
+        <tr><td><code>vista</code></td><td>FXML, CSS, eventos, dibujo y DTO de presentación.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</body>
+</html>

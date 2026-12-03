@@ -1,0 +1,68 @@
+@startuml modelo
+!pragma layout smetana
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #334155
+  HeaderBackgroundColor #E2E8F0
+}
+
+title Modelo · reglas del juego
+
+package "com.ahorcado.modelo" {
+  class Partida {
+    +{static} MAX_ERRORES : int = 6
+    -String palabraSecreta
+    -Set<Character> letrasProbadas
+    -int errores
+    -EstadoPartida estado
+    +probarLetra(char) : TipoResultado
+    +getCasillas() : List<String>
+    +getIntentosRestantes() : int
+    +estaActiva() : boolean
+  }
+
+  enum EstadoPartida {
+    EN_CURSO
+    VICTORIA
+    DERROTA
+    +getEtiqueta() : String
+    +estaFinalizada() : boolean
+  }
+
+  enum TipoResultado {
+    ACIERTO
+    FALLO
+    YA_PROBADA
+    INVALIDA
+    PARTIDA_FINALIZADA
+  }
+
+  class RegistroHistorial <<record>> {
+    +nombre : String
+    +palabra : String
+    +resultado : String
+    +errores : int
+    +aLinea() : String
+    +{static} desdeLinea(String) : RegistroHistorial
+  }
+}
+
+Partida --> EstadoPartida
+Partida ..> TipoResultado
+RegistroHistorial ..> EstadoPartida : etiqueta
+
+note bottom of Partida
+  Única clase que aplica las reglas:
+  seis errores, letras repetidas o
+  inválidas no descuentan intento.
+end note
+
+@enduml
