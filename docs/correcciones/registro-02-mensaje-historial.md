@@ -9,7 +9,7 @@
 | **Archivos** | `src/main/resources/com/ahorcado/vista/ahorcado.fxml` |
 | **Severidad** | Media (mensaje incompleto, no bloqueaba el juego) |
 | **Estado** | Corregido y verificado |
-| **Historial de commits** | `https://github.com/lohar6/miniproyecto2-hangman/commits/main` |
+| **Commit** | `https://github.com/lohar6/miniproyecto2-hangman/commit/285fe94ca487f6b674219d8525c2f19be2ca8459` |
 
 ---
 

@@ -239,7 +239,7 @@ La aplicación abierta en 1200 × 620, el diagrama UML listo y el editor de text
 ## 6:55 – 7:20 · Correcciones, aporte y aprendizaje
 
 **Pantalla:** `docs/correcciones/registro-01-bom-palabras.md` o la página del
-informe.
+informe. Luego, el método `guardarResultadoUnaVez()` en `JuegoController.java`.
 
 > “Documenté dos correcciones reales. La primera: un archivo UTF-8 con BOM hacía
 > que la primera palabra se descartara; agregué la limpieza del BOM y dos pruebas
